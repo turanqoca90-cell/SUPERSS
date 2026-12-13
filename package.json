@@ -1,0 +1,8 @@
+{
+  "name": "super-idle-smash",
+  "version": "1.0.0",
+  "description": "Super Idle Smash game server (rooms + relay)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
