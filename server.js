@@ -125,7 +125,7 @@ function onMessage(c, m) {
     room.slots[m.i] = null;
   } else if (m.t === 'level' && host && room.levels[m.name] && LEVELS.includes(m.level)) {
     room.levels[m.name] = m.level;
-  } else if (m.t === 'map' && host && ['bazaar', 'castle', 'station'].includes(m.id)) {
+  } else if (m.t === 'map' && host && ['bazaar', 'castle', 'station', 'jungle', 'frost'].includes(m.id)) {
     room.map = m.id;
   } else if (m.t === 'start' && host) {
     const t0 = room.slots.slice(0, 5).filter(Boolean).length, t1 = room.slots.slice(5).filter(Boolean).length;
