@@ -1,0 +1,38 @@
+  /* ---- menu backgrounds: blurred flyover of the real map + per-screen tint + light CSS motion ---- */
+  .bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;box-shadow:inset 0 0 14vmin 4vmin #000d}
+  #menu>.bgfx{position:fixed;z-index:-1}
+  .bgfx i{position:absolute;top:-25%;bottom:-25%;width:36%;animation:sway 9s ease-in-out infinite alternate;will-change:transform}
+  .bgfx i:nth-child(1){left:-6%;background:linear-gradient(90deg,transparent,#3b82f644 50%,transparent)}
+  .bgfx i:nth-child(2){right:-6%;background:linear-gradient(90deg,transparent,#ef444444 50%,transparent);animation-delay:-4.5s;animation-direction:alternate-reverse}
+  @keyframes sway{from{transform:translateX(-14%) skewX(-16deg)}to{transform:translateX(32%) skewX(-16deg)}}
+  .bgfx b{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1px;background:linear-gradient(#3b82f6,#fff 50%,#ef4444);opacity:.45;box-shadow:0 0 12px 2px #ffffff44;animation:glow 3s ease-in-out infinite alternate}
+  .bgfx.l::before,.bgfx.l::after{content:'';position:absolute;top:0;bottom:0;width:50%}
+  .bgfx.l::before{left:0;background:linear-gradient(90deg,#2563eb66,transparent 85%)}
+  .bgfx.l::after{right:0;background:linear-gradient(270deg,#dc262666,transparent 85%)}
+  .bgfx.p i{width:20%;opacity:.9}
+  #menu{background:linear-gradient(#060914d0 0,#101a3caa 55%,#2a1030d0 100%)}
+  #menu::before{opacity:.6}
+  #lobby{background:#0b1220b0}
+  #lobby .go{background:#0b1220f0}
+  .team{box-sizing:border-box;padding:8px;border-radius:12px;background:#0b122077}
+  #pick{background:linear-gradient(90deg,#1d4ed855 0,#0b122070 46%,#0b122070 54%,#dc262655 100%),radial-gradient(ellipse at 50% 50%,transparent 45%,#000a 100%)}
+  #mapPick{display:flex;flex-wrap:wrap;gap:2px;margin:2px 0 4px}
+  #mapPick button{font-size:14px;padding:6px 14px;margin:2px;color:#fff;background:#334155;border:2px solid #ffffff22}
+  #mapPick button.on{background:#facc15;color:#111;border-color:#fff}
+  #mapPick button:disabled:not(.on){opacity:.5}
+  #diff{width:100%;margin:0;min-height:0}
+  #diff:empty{display:none}
+  .go{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+  .screen:not(.hidden){animation:fadein .5s ease both}
+  @keyframes fadein{from{opacity:0}}
+  #touch.editing{background:#0b1220d0;z-index:9}
+  #touch.editing [data-key]{outline:2px dashed #facc15;cursor:grab}
+  #editBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:12;background:#111827;border:2px solid #facc15;border-radius:10px;padding:6px 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;max-width:90vw}
+  #editBar button{font-size:15px;padding:6px 16px;margin:0}
+  #gear{position:fixed;top:8px;right:12px;width:44px;height:44px;padding:0;margin:0;font-size:22px;z-index:3;background:#0007;color:#fff;border:2px solid #ffffff66;border-radius:50%}
+  .touch #gear{display:none}
+  body.lefty #stick{left:auto;right:30px}
+  body.lefty [data-key="fire"]{right:auto;left:24px}
+  body.lefty [data-key="jump"],body.lefty [data-key="dash"]{right:auto;left:128px}
+  body.lefty [data-key="reload"]{right:auto;left:40px}
+  body.lefty [data-key="slide"]{right:auto;left:204px}

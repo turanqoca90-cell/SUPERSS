@@ -1,9 +1,10 @@
-// Super Idle Smash server: serves index.html and relays game messages between players in a room.
+// Super Idle Smash server: serves the game page (glued from src/ by build.js) and relays game messages between players in a room.
 // No packages needed. Run with: node server.js   (Render: start command "node server.js")
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { build } = require('./build.js');
 
 const PORT = process.env.PORT || 3000;
 const GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
@@ -169,11 +170,14 @@ function drop(c) {
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/' || url === '/index.html') {
-    fs.readFile(path.join(__dirname, 'index.html'), (err, data) => {
-      if (err) { res.writeHead(500); return res.end('index.html missing'); }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
-      res.end(data);
-    });
+    let page;
+    try { page = build(); } // glue src/ pieces into one page (see build.js)
+    catch (e) {
+      try { page = fs.readFileSync(path.join(__dirname, 'index.html')); } // old single file, if the pieces are missing
+      catch { res.writeHead(500); return res.end('page build failed: ' + e.message); }
+    }
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+    res.end(page);
   } else if (url === '/health') {
     res.writeHead(200);
     res.end('ok');

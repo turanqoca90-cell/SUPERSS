@@ -1,0 +1,114 @@
+SUPER IDLE SMASH - SUMMARY (give this to any AI, then ONLY the pieces it needs)
+
+HOW WE WORK: user gives ideas, AI writes code. Small steps, build only what is asked.
+Do NOT ask for or resend the whole game: read this file, open only the pieces your task needs
+(see TASK -> PIECES), and send back ONLY the changed pieces (whole piece each) + this file if it changed.
+Update this file after every change, keep it short (rewrite lines, do not just append).
+
+GOAL: browser team-vs-team FPS like Valorant, movement based and simplified. 3D first person, 5v5,
+bots or online rooms. Three.js 0.160.0 from jsdelivr, no build tools. GitHub + Render (free).
+
+== HOW THE FILES WORK (auto update) ==
+- Repo: server.js, build.js, package.json, SUMMARY.txt, src/head.html, src/body.html, src/css/*.css, src/js/*.js
+- build.js glues the pieces (number order: 2B comes before 10J) into ONE page, exactly like the old single index.html.
+- server.js calls build() on every page load. So: push the changed pieces to GitHub -> Render redeploys -> the game is updated.
+  No manual build step, no index.html in the repo needed (an old index.html is only a fallback if src/ is missing).
+- Chat preview / artifact test build: run `node build.js` -> writes index.html (generated file, never edit or commit it).
+- All JS pieces are ONE module scope cut into pieces: any piece can use names from any other piece.
+  But top level code runs in file order, so do not USE something at top level before its piece runs
+  (example: `$` is made in 14N_players). Functions called later (inside functions) are fine.
+- Names are number + letter (1A, 2B ... 26Z, 27AA, 28AB ...) then a short name, e.g. 18R_movement.js. Pieces join in number order.
+  New piece: take the next number + letter at the END (30AD, 31AE ...) so no renaming is needed. Keep pieces under about 300 lines.
+  If a piece must run earlier, renumber (and update the FILE MAP here).
+
+== FILE MAP (what each piece has) ==
+head.html / body.html: <head> + meta, and all screens (menu, lobby, pick, board, touch buttons, edit bar). No css/js.
+css/1A_base: all base styles, HUD, lobby, menus, pick screen, touch buttons, options.
+css/2B_menu_backgrounds: tint + light beams behind menu / lobby / pick (#menu, #lobby, #pick, .bgfx).
+css/3C_abilities_board: ability button + cooldown circle, pick tabs, end of round board, killcam bars.
+js/1A_settings_weapons_abilities: imports THREE, SETTINGS tuning numbers (SPEED, WALL_JUMP, SLIDE_*, CHAIN_*, PERFECT_*, SLAM_*,
+   PAD_*, MAX_BONUS, GRAPPLE_*, SMOKE_*, MOLOTOV_*, IMPLANT_*, BOOST_*, LAUNCH_*, STIM_HEAL, TELE_WIND, RAY_TICK), WEAPONS table
+   (8), ABILITIES table (8), BOT_ABILITIES.
+js/2B_bazaar_layout: MAP_BAZAAR grid, CELL, COLS/ROWS, TIERS, height(), cellOf().
+js/3C_options: opt object (saved in browser), DEFAULT_KEYS, key rebinding, touch layout (opt.btnPos).
+js/4D_scene: scene/camera/renderer, lights, TEX textures, box/block/floor/zone/neon helpers, makeSky, beginMap, sealMap, bake.
+js/5E_map_helpers_pads: launch pads (addPad, mirrorPads), flagPoles, clouds, birds, wallDetails, buildWalls.
+js/6F..10J_map_*: one map each: bazaar, castle, station, jungle (+quadPads), frost (FROZEN FORTRESS, FROST_FLAG, makeFrostMap).
+js/11K_maps_registry: MAPS table + setMap(id). New map = new build function + a line here.
+js/12L_gun_model: first-person gun (setGun, animateGun, recoil, reload spin).
+js/13M_bot_levels_lobby: LEVELS (bot difficulty), lobby slots, drawLobby, map picker buttons.
+js/14N_players: players list, makePlayer, dropPlayer, startRound (spawns, per-round reset).
+js/15O_round_board: end of round board (MVP, K/D/DMG).
+js/16P_pick_screen: weapon + ability pick (tabs, timer, READY, bots pick), startMatch, top team bar.
+js/17Q_online: ONLINE client (WebSocket, 'g' messages: st / shot / hit / die / round / next / pick / ready / go / ab / dmg).
+js/18R_movement: move(): walk, jump, dash, slide, dive, perfect timing, slide chain, wall jumps, pads, grapple pull, boost pads.
+js/19S_shoot_helpers_basic_sound: speedBonus, ray tests, tracers, WebAudio basics (tone, noise, loud).
+js/20T_audio: footsteps, wind, heartbeat, stingers, MUSIC, startAudio.
+js/21U_effects_gore: particles, gore, waves, popup(), effect(type, p) (all visual/sound effects), hitSound.
+js/22V_shoot_hit: reload, shoot (pellets), beam (raygun), addDmg, applyHit.
+js/23W_arrows_multikill_killcam: red hit arrows, multi kill popups, killcam (rec[]), killPlayer.
+js/24X_abilities_core_smoke: clearAbilities, goHome, smoke (makeSmoke, smokeBlocks), grenades.
+js/25Y_abilities_fire_boost_grapple_tele: molotov fire, implant ghosts, boost pads, grapple, teleporter, useAbility, remoteAbility.
+js/26Z_bots: nextStep, climbStep, padStep, botThink (all bot AI).
+js/27AA_input: keyboard, mouse lock, pause/options, touch stick + buttons, edit-buttons mode.
+js/28AB_game_loop: update() (HUD, cooldowns, everything per frame), main render loop.
+js/29AC_menu_background: MENU_CAMS flyover, auto render scale (FPS), applyScale.
+server.js (small, stays one file): rooms by 4 letter code, shared lobby, relays 'g' messages, stores room.map (whitelist
+   bazaar/castle/station/jungle/frost), serves the page via build(). No packages.
+
+== TASK -> PIECES ==
+weapon numbers: 1A | new weapon: 1A, 12L, 22V, 16P (icon), 26Z bots | ability: 1A, 24X, 25Y, 16P, 26Z, 17Q (online) | movement: 18R, 1A
+bots: 26Z (+13M LEVELS) | HUD/UI: body.html, css, 28AB | pick screen: 16P | lobby: 13M, server.js | online: 17Q (+server.js)
+map: its 6F..10J file + 11K | sounds: 20T / 19S | effects: 21U | options/controls: 3C, 27AA | kills/killcam: 23W, 22V
+
+== GAME FACTS (short) ==
+CONTROLS: WASD, Space jump, Shift dash (3s cd), C slide, R reload, E ability, O options, all rebindable. Touch buttons editable
+(OPTIONS > EDIT TOUCH BUTTONS). Works without mouse lock (hold mouse and drag).
+SCREENS: main menu (play vs bots, name, create/join room, options) -> lobby (2x10 grid, 5 per team, click empty spot = bot, click bot =
+difficulty BABY..INSANE, map buttons) -> weapon+ability pick every round (10s, tabs, READY) -> round -> end board -> next.
+First to N rounds (option). Menu / lobby / pick show a blurred flyover of the real map (render scale small there).
+MOVEMENT: air momentum, dash, wall jumps (max 3 before landing), slide (+dive in air, slide jump, PERFECT dash/jump in last 0.3s
+of a slide, PERFECT SLIDE chain stacks speed up to CHAIN_MAX 36), launch pads on walls. Tiles: '#' wall (11, never stand on), 'o' 1.3,
+'=' 2.6, '1' 4.4, '2' 6.6, '3' 8.8 (each step about one jump 2.2).
+DAMAGE: head / body + speed bonus (speed x 0.5 x weapon sb, max MAX_BONUS 18).
+WEAPONS (8): revolver (one-shot head), shotgun, smg, rifle (slow heavy), sniper, pistol, ak47 (accurate allrounder), raygun (hold = beam,
+0.45 per 1/60 s). All fire while held. p.w = current weapon of a player. Use p.w.mag/delay/reload/head/body.
+ABILITIES (8, press E, cd + uses per round in ABILITIES): grapple (cd 5, unlimited, hook height capped 5.5), smoke (radius 11.4, thrower's team
+sees through), boost pad, stim (+50 hp), teleporter (1s wind-up to spawn), molotov (fire radius 9, 14 dmg/s), implant (3s, 2x speed),
+launch (vel.y 21, mid-air ok). No pick = keep last round's (first round grapple). Bots pick random (never grapple).
+BOTS: pathfinding, strafe, shoot, dash, slide, abilities, climb (climbStep BFS steps <= 2.3 m, padStep uses launch pads, medium+).
+Baby never slides or climbs. Bots walk floor cells; they can shoot up at players on high tiles.
+MAPS (41x25 except noted; spawns at columns 2 and COLS-3, rows 8,10..16 must be free floor; layouts are mirrored so both teams are fair):
+bazaar, castle, station, jungle (61x37, tiers, pyramid, 20 pads), frost (105x31, capture the flag map, see below).
+AUDIO + FPS: all sound made by code (starts after first tap). Music volume option. Render quality option + auto lower quality
+(drops scale 10% under 48 FPS). Tracers are recycled, HUD writes only on change.
+KILLCAM: rec[] stores 3 s of every player; after a round ends the last kill replays from the killer's eyes, then the board opens.
+ONLINE: each computer moves its own player and sends state 20x/s; the host runs the bots and decides round winners.
+Player flags: p.local, p.ai, p.remote, p.isBot. Joining a started game is refused. Not tested with real players yet.
+
+== LESSONS ==
+- Code at top level must not use something defined in a later piece (example `$`, defined in 14N_players).
+- bake() needs indexed geometry: Icosahedron / Octahedron / Dodecahedron only AFTER bake() (moving objects).
+- Test headless with playwright and a stubbed three.js import. The AI sandbox has no WebGL: visuals are NOT seen by the AI.
+  Check these on a phone first: smoke, fire, beam, ghosts, jungle + frost look, board layout, killcam bars, music loudness.
+
+== NOT DONE / IDEAS ==
+- Remote players do not see the perfect slide ring/sound. Bots do not use the pads except via padStep.
+- Killcam skip button, replay tracers, more weapons / maps.
+
+== NEXT: CAPTURE THE FLAG on FROZEN FORTRESS (map is ready, MAPS.frost has ctf: true; mechanics NOT built) ==
+Flag stands: FROST_FLAG = [[7,15],[97,15]] (col,row). World pos = ((c+0.5)*CELL, (r+0.5)*CELL): blue x 26.25 z 54.25, red x 341.25 z 54.25.
+Stands have floor square, outline and light beam (decoration only, no flag object). Spawns: blue x 8.75, red x 358.75.
+Bot LANES for frost are team agnostic goals: replace with flag logic.
+User wants:
+- Mode comes with the map (only FROZEN FORTRESS is CTF).
+- Walk into the ENEMY flag to pick it up. Carrier keeps FULL speed and abilities but is shown to everyone (marker through walls +
+  message "X has your flag"). "Teammates can pick up a dropped flag." Suggested: carrier dies -> flag drops there; carrier's teammates
+  pick it up and keep running, flag owners touch it to send it home. Write down the rule you chose here.
+- Score by carrying the enemy flag to your own stand. Open question: must your own flag be home to score? (classic: yes). Decide + write here.
+- WIN: first to 3 captures, AND a 5 minute timer (most captures wins, draw = sudden death capture).
+- RESPAWN: 5 s countdown, constant RESPAWN_TIME (can be 0). Weapon/ability pick only at the match start (or on respawn, keep PICK_TIME 10).
+- Pieces needed: flag mesh with wave, carrier/dropped state per team synced online ('flag' messages, server just relays), HUD (flags,
+  captures, timer), sounds, "FLAG CAPTURED" popup (like #streak), respawn in killPlayer / update, bot attack + defend logic, end board (reuse #board).
+- Idea the user liked: slippery ice slide lanes (glossy lane floors, TEX.ice).
+Put the CTF code in NEW pieces (example 30AD_ctf.js and 31AE_bots_ctf.js) so the other pieces stay small.

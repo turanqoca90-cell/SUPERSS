@@ -1,0 +1,68 @@
+
+<button id="full">⛶ FULLSCREEN</button>
+
+<div id="menu" class="screen">
+  <div class="bgfx"><i></i><i></i></div>
+  <h1 class="logo">SUPER <br>IDLE SMASH</h1>
+  <div id="menuBtns">
+    <button id="playSolo" class="wide">PLAY VS BOTS</button>
+    <input id="nameIn" class="wide" maxlength="10" placeholder="Your name (online)">
+    <button id="createRoom" class="blue">CREATE ROOM</button>
+    <div style="display:flex;gap:6px"><input id="codeIn" maxlength="4" placeholder="CODE" style="flex:1;width:0"><button id="joinRoom" class="red">JOIN</button></div>
+    <button id="menuOpt" class="wide">OPTIONS</button>
+  </div>
+  <div id="menuMsg"></div>
+</div>
+
+<div id="lobby" class="screen hidden">
+  <div class="bgfx l"><i></i><i></i><b></b></div>
+  <h1>SUPER IDLE SMASH</h1>
+  <div id="roomInfo"></div>
+  <div id="mapPick"></div>
+  <div id="help">Click an empty spot to add a bot. Click a bot to set its difficulty. Click a player, then an empty spot, to move them.</div>
+  <div id="teams">
+    <div class="team" id="t0"><b style="color:#60a5fa">BLUE</b></div>
+    <div class="team" id="t1"><b style="color:#f87171">RED</b></div>
+  </div>
+  <div class="go"><div id="diff"></div><button id="start">START</button><button id="openOpt">OPTIONS</button><button id="lobbyBack">BACK</button></div>
+  <div id="warn" style="color:#f87171"></div>
+  <small>WASD move · Space jump · Jump again next to a wall to wall jump · Shift dash · C slide (in the air: dive slide) · E ability · Click shoot · R reload · O options · Esc pause<br>Every round you pick a weapon AND an ability (grapple, smoke, boost pad, stim or teleporter).<br>Glowing pads high on the walls launch you forward: wall jump up to reach them. Dash or jump at the very end of a slide (crosshair turns gold) for a PERFECT boost. Keys can be changed in Options.<br>Phone: turn sideways. Left thumb moves, right thumb aims.</small>
+</div>
+
+<div id="pick" class="screen hidden">
+  <div class="bgfx p"><i></i><i></i></div>
+  <div id="pickTop"><b id="pickTitle">CHOOSE YOUR WEAPON</b><span id="pickTabs"><button id="tabW" class="on">WEAPON</button><button id="tabA">ABILITY</button></span><span id="pickTime"></span><button id="ready">READY</button></div>
+  <div id="pickMain">
+    <div class="pcol" id="pc0"></div><div class="wgrid" id="wg0"></div><div class="wgrid" id="wg1"></div><div class="pcol" id="pc1"></div>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <h2>PAUSED</h2>
+  <button id="resume">RESUME</button>
+  <button id="pauseOpt">OPTIONS</button>
+  <button id="quit">BACK TO LOBBY</button>
+</div>
+
+<div id="options" class="screen hidden">
+  <h2>OPTIONS</h2>
+  <div id="rows"></div>
+  <button id="closeOpt">BACK</button>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="speed"></div><div id="hurt"></div><div class="cd" id="cdFire">FIRE</div><div class="cd" id="cdDash">DASH</div><div class="cd" id="cdSlide">SLIDE</div><div class="cd" id="cdAbil">ABILITY</div><div id="cross">+</div><div id="dmg"></div><div id="tag"></div><div id="bonus"></div><div id="fps"></div><div id="hit"><i></i><i></i><i></i><i></i></div>
+  <div id="health"><b></b><span></span></div><div id="bar"><div class="side" id="b0"></div><div id="sc"></div><div class="side" id="b1"></div></div><div id="stats"></div>
+  <div id="ammo"></div><div id="feed"></div><div id="msg"></div><div id="dirs"></div><div id="streak"></div><div id="kc"></div>
+  <button id="gear" title="Options">⚙</button>
+</div>
+<div id="board" class="hidden"></div>
+
+<div id="editBar" class="hidden"><b>Drag the buttons where you want them</b><button id="editDone">DONE</button><button id="editReset">RESET</button></div>
+
+<div id="touch" class="hidden">
+  <div id="stick"><div id="knob"></div></div>
+  <div data-key="fire">FIRE</div><div data-key="jump">JUMP</div><div data-key="dash">DASH</div><div data-key="slide">SLIDE</div><div data-key="ability">ABILITY</div>
+  <div data-key="reload">R</div><div data-key="pause">II</div><div data-key="options">⚙</div>
+</div>
+
